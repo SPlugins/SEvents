@@ -32,6 +32,7 @@ public class Version {
     private static boolean is26v1 = false;
     private static boolean is26v2 = false;
     private static boolean is26v3 = false;
+    private static boolean is26v4 = false;
 
     public static void initVersion(){
         initVersion(Bukkit.getServer().getVersion());
@@ -40,6 +41,7 @@ public class Version {
     /* serverVersion is Bukkit's version string, e.g. "26.3-26-a255185 (MC: 26.3)" or "git-Paper-196 (MC: 1.20.1)" */
     static void initVersion(String serverVersion){
         String mc = getMinecraftVersion(serverVersion);
+        is26v4 = isVersion(mc, "26.4");
         is26v3 = isVersion(mc, "26.3");
         is26v2 = isVersion(mc, "26.2");
         is26v1 = isVersion(mc, "26.1");
@@ -226,6 +228,10 @@ public class Version {
         return is26v3;
     }
 
+    public static boolean is26v4() {
+        return is26v4;
+    }
+
     /* The server is in 1.12 or - ? */
     public static boolean is1v11Less() {
         return is1v8() || is1v9() || is1v10() || is1v11() ;
@@ -302,5 +308,9 @@ public class Version {
 
     public static boolean is26v3Plus() {
         return !is1v21() && is1v21Plus() && !is26v1() && !is26v2();
+    }
+
+    public static boolean is26v4Plus() {
+        return is26v3Plus() && !is26v3();
     }
 }
