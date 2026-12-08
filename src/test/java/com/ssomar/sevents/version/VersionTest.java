@@ -38,6 +38,24 @@ class VersionTest {
     }
 
     @Test
+    void paper26v4() {
+        Version.initVersion("26.4-1-abcdef0 (MC: 26.4)");
+        assertTrue(Version.is26v4());
+        assertFalse(Version.is26v3());
+        assertTrue(Version.is26v4Plus());
+        assertTrue(Version.is26v3Plus());
+        assertTrue(Version.is26v1Plus());
+        assertFalse(Version.is1v12Less());
+    }
+
+    @Test
+    void paper26v3IsNot26v4Plus() {
+        Version.initVersion("26.3-26-a255185 (MC: 26.3)");
+        assertFalse(Version.is26v4());
+        assertFalse(Version.is26v4Plus());
+    }
+
+    @Test
     void paper26v2IsNot26v3Plus() {
         Version.initVersion("26.2-121-abcdef0 (MC: 26.2)");
         assertTrue(Version.is26v2());
@@ -48,6 +66,7 @@ class VersionTest {
     @Test
     void aVersionNewerThanThisBuildIsHandledLikeTheNewest() {
         Version.initVersion("27.1-3-abcdef0 (MC: 27.1)");
+        assertTrue(Version.is26v4Plus());
         assertTrue(Version.is26v3Plus());
         assertTrue(Version.is1v21v3Plus());
         assertFalse(Version.is1v12Less());
